@@ -15,6 +15,12 @@ Instrumen untuk tahap **Implementation** dan **Evaluation** (ADDIE). Semua file 
 | 09 | `09_Soal_Mathematical_Literacy.docx` | Siswa | **Instrumen Mathematical Literacy (revisi sesuai evaluasi dosen)**: 4 soal uraian (Reasoning, Formulate, Employ, Interpret), teks soal sama dengan lembar soal asli, kotak jawaban per soal, 40 menit |
 | 10 | `10_Kisi_Kunci_Penskoran_Mathematical_Literacy.docx` | Peneliti/dosen | Hasil evaluasi dosen + tindak lanjut; kisi-kisi (indikator kompetensi, indikator soal, level kognitif); kunci jawaban dengan **langkah penyelesaian, alasan/kesimpulan, dan penskoran bertahap** (10 per soal, total 40) |
 | 11 | `11_Hasil_Uji_Coba_Skoring_S01.docx` | Peneliti | Hasil uji coba pada siswa yang sama dengan narasumber wawancara (S01): jawaban asli, skor per langkah (37/40, nilai 92,5), analisis kesulitan, beban kognitif, cara menyelesaikan, bantuan AI yang diperlukan, tempat foto/scan |
+| 12 | `12_Protokol_Uji_Coba_RMT_dan_RMT_Aplikasi.docx` | Peneliti | **Uji coba tugas dosen (2 siswa)**: desain S-A (RMT) vs S-B (RMT + RelaFun), kriteria siswa, jadwal (pretest → 2 × 40 menit + angket → posttest), persiapan, aturan tes, lembar observasi per pertemuan, surat persetujuan orang tua/wali |
+| 13 | `13_Rencana_Pembelajaran_RMT_2_Pertemuan.docx` | Peneliti | Prinsip mediasi RMT, pertanyaan mediasi baku per tahap, langkah menit demi menit pertemuan 1 (Soal 2 & 3) dan 2 (Soal 1 & 4) dengan kolom S-A/S-B, lampiran lembar kerja RMT |
+| 14 | `14_Soal_Posttest_Mathematical_Literacy.docx` | Siswa | Posttest ML: 4 soal **setara** dengan 09 (indikator & struktur sama, konteks dan angka berbeda), satu soal per halaman, 40 menit |
+| 15 | `15_Kisi_Kunci_Penskoran_Posttest_ML.docx` | Peneliti | Tabel kesetaraan pretest–posttest, kisi-kisi, kunci dan penskoran bertahap (10 per soal), rumus nilai dan N-gain |
+| 16 | `16_Angket_Beban_Kognitif_Per_Pertemuan.docx` | Siswa | Angket 03 versi **netral** ("pembelajaran hari ini", bukan "aplikasi") agar sama untuk S-A dan S-B: Paas 1–9 + IL/EL/GL (10 butir) + 2 pertanyaan terbuka; diisi 4 kali |
+| 17 | `17_Analisis_RMT_dan_RMT_Aplikasi.xlsx` | Peneliti | Isi sel kuning: skor ML per soal (pre/post) dan angket per pertemuan → nilai, N-gain, kategori, IL/EL/GL, rata-rata, selisih S-B − S-A |
 
 ## Alur pemakaian
 
@@ -23,6 +29,24 @@ Instrumen untuk tahap **Implementation** dan **Evaluation** (ADDIE). Semua file 
 3. **Uji perorangan** (3 siswa) → lembar observasi di 07, angket 03 & 04.
 4. **Uji kelompok kecil** (6–10 siswa) → jadwal di 07: pretest (05 Paket A) → belajar dengan RelaFun → posttest (05 Paket B) → angket 03 & 04. Nilai uraian dengan rubrik di 06.
 5. Masukkan data ke file 08 (isi sel **kuning** saja) → hasil, kategori, dan N-gain terhitung otomatis.
+
+## Uji coba tugas dosen: RMT vs RMT + aplikasi (instrumen 12–17)
+
+Arahan dosen: 2 siswa, keduanya diajar peneliti; S-A dengan pendekatan RMT, S-B dengan RMT + RelaFun; 2 pertemuan;
+pengukuran beban kognitif setiap pertemuan; pretest dan posttest Mathematical Literacy.
+
+1. Pilih 2 siswa baru (bukan S01) dengan kemampuan awal setara; undi S-A/S-B; minta surat persetujuan (12 bagian H).
+2. **Pretest**: 09 (40 menit, tanpa kalkulator/aplikasi). Nilai dengan 10.
+3. **Pertemuan 1 dan 2** (40 menit): ikuti 13; isi lembar observasi (12 bagian G); 5 menit terakhir angket 16.
+4. **Posttest**: 14 (40 menit). Nilai dengan 15.
+5. Isi file 17 (sel kuning) → nilai, N-gain, IL/EL/GL, dan selisih kedua siswa terhitung otomatis.
+
+Soal latihan di kedua pertemuan = 4 soal pretest (sama dengan soal di menu Asisten); posttest memakai soal setara
+yang berbeda sehingga mengukur kemampuan memakai cara berpikir pada soal baru. Dengan 2 siswa, hasilnya deskriptif
+(studi kasus), bukan uji statistik.
+
+Sumber dokumen: `instrumen/skrip/make_uji_rmt.py` (HTML) → `instrumen/skrip/html_ke_docx.ps1` (Microsoft Word → .docx);
+`instrumen/skrip/make_analisis_rmt.ps1` (Microsoft Excel → .xlsx).
 
 ## Teknik analisis
 
@@ -38,6 +62,8 @@ Instrumen untuk tahap **Implementation** dan **Evaluation** (ADDIE). Semua file 
 - Kunci 24 soal (Paket A & B) dihitung ulang dengan mesin hitung RelaFun: semua benar; soal rumus-dari-tabel hanya punya satu pilihan yang cocok.
 - Tampilan dokumen diperiksa sebagai PDF hasil ekspor Microsoft Word (validasi materi, angket beban kognitif, soal).
 - Rumus file 08 dihitung ulang dengan Microsoft Excel memakai data contoh dan dicocokkan dengan hitungan manual (persentase, IL/EL/GL, SUS, nilai, N-gain individu & kelas): **0 sel galat**, semua nilai sesuai.
+- Kunci posttest (15) dihitung ulang di skrip pembuatnya (assert): 20.000 vs 24.000 dan titik impas 6 jam; 28.500 ≤ 30.000 (sisa 1.500); −8 × 2,5 + 95 = 75; g(20) = −20.000, impas di 30 gelas, minimal 31.
+- Rumus file 17 diuji dengan data contoh di Microsoft Excel (46 sel: nilai, N-gain, kategori, IL/EL/GL, rata-rata, selisih) dan dicocokkan dengan hitungan manual: **0 sel galat**. Tampilan dokumen 12–16 diperiksa sebagai PDF hasil ekspor Word.
 
 ## Rujukan
 

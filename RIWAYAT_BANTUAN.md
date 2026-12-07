@@ -5,7 +5,7 @@
 | Pengguna | Iren Ihdina Zulfa (NIM 2225250019) |
 | Kelas | 3E |
 | Asisten | Claude Code (model Claude Opus 5.5, Anthropic) |
-| Tanggal | 12–25 November 2026 (sembilan puluh permintaan) |
+| Tanggal | 12 November–7 Desember 2026 (seratus empat permintaan) |
 | Folder proyek | `iren_ihdina_zulfa/` |
 | Materi | Relasi dan Fungsi (kelas 8 SMP) |
 
@@ -1337,3 +1337,43 @@ Memberikan kedua link yang sudah diperiksa aktif:
 - **Uji di server sungguhan:** login demo, 13 materi tanpa kunci jawaban, poin +10 dan streak, papan peringkat, kalkulator, Asisten **Gemini** (1,7 detik), dashboard guru, CSV, penolakan 403, dan CORS lolos. Kunci publik (anon) Supabase **ditolak** membaca tabel siswa (401).
 - `scripts/supabase_url.txt` diisi, lalu GitHub Pages diterbitkan ulang. https://irenihdinazulfa.github.io/RelaFun/ (v3.5) kini menyimpan akun dan kemajuan di Supabase.
 - **Pengingat:** token `sbp_…` sudah tertulis di chat, jadi harus dihapus di dashboard Supabase dan diganti token baru bila perlu memasang ulang.
+
+---
+
+## Permintaan 91–104 — Netlify, pengumpulan Tahap 2, prompt untuk teman, dan uji coba RMT (25 November–7 Desember 2026)
+
+### 👤 Pengguna
+
+> sudah saya hapus / sudah d hapus (token Supabase)
+
+> (tangkapan layar: token baru terketik sendirian di terminal) — oke commit dan push
+
+> saya ingin deploy frontend di netlify / tapi saya gamau install ada cara lain ga biar pake web aja
+
+> saya ingin tanam api key nya pake gemini apakah sudah atau belum
+
+> mana yang harus di kumpulkan ke dosen
+
+> BUATKAN PROMPT UNTUK MEMBUAT SEPERTI SAYA KARENA TEMEN SAYA MAU NGIKUTIN / PAKE WORD AJA
+
+> terus dosen memberikan tugas tambahan seperti ini: menyelesaikan aplikasi; mengujicoba ke dua siswa (1) RMT, (2) RMT + aplikasi; 2 pertemuan; pengukuran cognitive load tiap pertemuan; pretest dan posttest Mathematical Literacy
+
+### 🤖 Asisten
+
+- **Token:** Supabase CLI di laptop di-logout. Token kedua yang sempat tampil di layar juga diminta untuk dihapus.
+- **GitHub:** kode Supabase di-commit dan di-push (`7624182`), setelah 340 tes lolos dan pemindaian rahasia bersih.
+- **Netlify:** `netlify.toml` dibuat. Pengguna tidak mau memasang GitHub App, jadi dipakai **Netlify Drop**: folder `dist` di-drag ke web. Situs https://relafun.netlify.app ditambahkan ke Secret `ALLOWED_ORIGINS` lewat dashboard Supabase, lalu CORS dan login diuji.
+- **Gemini:** dibuktikan aktif lewat jalur Netlify. Kunci hanya di Secrets Supabase, tidak ada di kode frontend maupun GitHub.
+- **Pengumpulan Tahap 2:** daftar link (repo, aplikasi, dokumen RMT 18 dan CLT 19), bukti tangkapan layar AI, penjelasan Gemini, dan contoh pesan untuk dosen.
+- **Prompt untuk teman:** dokumen online lalu versi Word `Prompt_Membuat_Aplikasi_Belajar_AI.docx` (3 halaman). Isian [DALAM KURUNG] wajib diisi dengan data penelitian sendiri.
+- **Uji coba tugas dosen** (pilihan pengguna: 2 siswa baru S-A/S-B, posttest soal setara, 2 × 40 menit). Instrumen baru di `instrumen/`:
+  - 12 protokol (desain, jadwal, observasi, surat persetujuan);
+  - 13 rencana pembelajaran RMT 2 pertemuan + lembar kerja;
+  - 14 posttest ML setara;
+  - 15 kisi, kunci, dan penskoran posttest;
+  - 16 angket beban kognitif netral untuk kedua siswa;
+  - 17 analisis Excel.
+- **Temuan penting:**
+  - angket 03 menyebut "aplikasi", sehingga tidak adil untuk S-A; karena itu dibuat angket 16;
+  - soal Asisten sama dengan soal pretest; karena itu posttest memakai soal setara.
+- **Pemeriksaan:** kunci posttest dihitung ulang di skrip; rumus Excel diuji dengan data contoh (46 sel, 0 galat); tampilan Word diperiksa sebagai PDF.
